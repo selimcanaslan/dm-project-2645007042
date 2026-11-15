@@ -1,0 +1,56 @@
+# Müşteri Segmentasyonu
+
+Online Retail II verisi üzerinde ara rapor analizi. SEED=7042 ile 50.000 işlem satırı seçilir. Veri temizliği, müşteri bazında RFM, grafikler ve K-means, hiyerarşik kümeleme ve DBSCAN deneyleri yeniden üretilir.
+
+## Kurulum ve çalıştırma
+
+Python 3.14.4 ile doğrulandı. İlk çalıştırmada paket kurulumu ve veri indirme için internet bağlantısı gerekir.
+
+Depoyu klonladıktan sonra proje klasöründe aşağıdaki komutları çalıştırın.
+
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+Linux / macOS:
+
+```bash
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python main.py
+```
+
+Linux ve macOS üzerinde ayrıca çalıştırma yapılmadı.
+
+`main.py` veriyi UCI'den indirir, kaynak dosyanın SHA-256 değerini kontrol eder, analizi çalıştırır ve raporda kullanılan grafikleri oluşturur. Klasörler otomatik oluşturulur. Excel'in ilk okunması sonraki çalıştırmalardan daha uzun sürer. Sonraki çalıştırmalarda aynı kaynak, SEED ve örnek sayısına ait yerel önbellek kullanılır. Excel'den yeniden okumak için komutun sonuna `--refresh` eklenebilir.
+
+## Çıktılar
+
+- `results/figures/`: 6 veri inceleme ve 3 modelleme grafiği.
+- `results/report_figures/`: PDF ve Word raporlarında kullanılan 7 PNG görseli.
+- `results/tables/`: Temizlik, RFM, model karşılaştırması ve müşteri grubu tabloları.
+- `results/run_summary.json`: SEED, kullanılan sürümler ve sonuç özeti.
+- `data/processed/`: Müşteri bazında RFM ve küme atamaları.
+
+Beklenen temel sonuçlar:
+
+| Sonuç | Değer |
+|---|---:|
+| Ham veri satırı | 1.067.371 |
+| Örneklenen satır | 50.000 |
+| Temizlenmiş satış satırı | 37.858 |
+| Müşteri sayısı | 4.617 |
+| Eğitim / test müşterisi | 3.693 / 924 |
+| Seçilen K-means küme sayısı | 2 |
+| Test silhouette | 0,4286 |
+| Test Davies–Bouldin | 0,9077 |
+
+SEED, örnekleme ve model ayarları `data_inspection.py` içinde sabittir. Aynı Python ve paket sürümlerini kullanın. İşletim sistemi ve sayısal kütüphanelere bağlı küçük ondalık farklar olabilir.
+
+RFM için referans tarih 10 Aralık 2011'dir. Frequency farklı fatura sayısı, Monetary örneklemde gözlenen pozitif satış toplamıdır. Satır örneklemesi müşterilerin tam alışveriş geçmişini içermez. K-means seçimi eğitim müşterilerinde 5 katlı çapraz doğrulamayla yapılır. Hiyerarşik kümeleme ve DBSCAN sonuçları eğitim verisindeki ön deneylerdir.
+
+Veri kaynağı: [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), [DOI: 10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D). Lisans: CC BY 4.0.

@@ -1,0 +1,5 @@
+# Keep local directories outside version control.
+/*/
+
+# Ignore compiled Python files at the project root.
+*.py[cod]
