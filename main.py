@@ -11,4 +11,7 @@ for script_name in ["download_data.py", "data_inspection.py", "report_figures.py
     command = [sys.executable, str(root / script_name)]
     if script_name == "data_inspection.py":
         command.extend(sys.argv[1:])
-    subprocess.run(command, cwd=root, check=True)
+    try:
+        subprocess.run(command, cwd=root, check=True)
+    except subprocess.CalledProcessError as error:
+        sys.exit(error.returncode)

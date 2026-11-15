@@ -6,7 +6,14 @@ Online Retail II verisi üzerinde ara rapor analizi. SEED=7042 ile 50.000 işlem
 
 Python 3.14.4 ile doğrulandı. İlk çalıştırmada paket kurulumu ve veri indirme için internet bağlantısı gerekir.
 
-Depoyu klonladıktan sonra proje klasöründe aşağıdaki komutları çalıştırın.
+Önce depoyu klonlayıp proje klasörüne geçin.
+
+```shell
+git clone https://github.com/selimcanaslan/dm-project-2645007042.git
+cd dm-project-2645007042
+```
+
+Ardından aşağıdaki kurulum ve çalıştırma komutlarını kullanın.
 
 Windows PowerShell:
 
@@ -27,6 +34,8 @@ python3.14 -m venv .venv
 Linux ve macOS üzerinde ayrıca çalıştırma yapılmadı.
 
 `main.py` veriyi UCI'den indirir, kaynak dosyanın SHA-256 değerini kontrol eder, analizi çalıştırır ve raporda kullanılan grafikleri oluşturur. Klasörler otomatik oluşturulur. Excel'in ilk okunması sonraki çalıştırmalardan daha uzun sürer. Sonraki çalıştırmalarda aynı kaynak, SEED ve örnek sayısına ait yerel önbellek kullanılır. Excel'den yeniden okumak için komutun sonuna `--refresh` eklenebilir.
+
+UCI bağlantısı başarısız olursa aynı Excel dosyası otomatik olarak GitHub'daki yedek kopyadan indirilir. Her kaynak en fazla iki kez denenir. Hangi kaynaktan gelirse gelsin dosyanın SHA-256 değeri kontrol edilir. Ağ erişimi tamamen kapalıysa ilk kurulum ve veri indirme tamamlanamaz. Veri bir kez indirildikten sonra tekrar indirilmez.
 
 ## Çıktılar
 
@@ -54,3 +63,5 @@ SEED, örnekleme ve model ayarları `data_inspection.py` içinde sabittir. Aynı
 RFM için referans tarih 10 Aralık 2011'dir. Frequency farklı fatura sayısı, Monetary örneklemde gözlenen pozitif satış toplamıdır. Satır örneklemesi müşterilerin tam alışveriş geçmişini içermez. K-means seçimi eğitim müşterilerinde 5 katlı çapraz doğrulamayla yapılır. Hiyerarşik kümeleme ve DBSCAN sonuçları eğitim verisindeki ön deneylerdir.
 
 Veri kaynağı: [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), [DOI: 10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D). Lisans: CC BY 4.0.
+
+Yedek indirme: [Aynı ham dosyanın sabitlenmiş GitHub kopyası](https://github.com/bonifasiusx/lrfm-analysis-online-retail-store/blob/8aa7b29ab32bf63eb4274f67645832e452125ebf/online_retail_II.xlsx).
