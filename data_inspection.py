@@ -472,27 +472,28 @@ for linkage_name, distance in [
     ("average", "cityblock"),
 ]:
     tree = linkage(train_space, method=linkage_name, metric=distance)
-    labels = cut_tree(tree, n_clusters=selected_k).ravel()
-    metrics = cluster_metrics(train_space, labels)
-    try:
-        native_score = silhouette_score(
-            train_space,
-            labels,
-            metric=distance,
-            sample_size=min(1500, len(train_space)),
-            random_state=SEED,
-        )
-    except ValueError:
-        native_score = silhouette_score(train_space, labels, metric=distance)
-    metrics["silhouette_native_distance"] = float(native_score)
-    algorithm_rows.append({
-        "algorithm": "Hierarchical",
-        "linkage": linkage_name,
-        "distance": distance,
-        "parameters": f"k={selected_k}",
-        "scope": "training_descriptive",
-        **metrics,
-    })
+    for cluster_count in CLUSTER_COUNTS:
+        labels = cut_tree(tree, n_clusters=cluster_count).ravel()
+        metrics = cluster_metrics(train_space, labels)
+        try:
+            native_score = silhouette_score(
+                train_space,
+                labels,
+                metric=distance,
+                sample_size=min(1500, len(train_space)),
+                random_state=SEED,
+            )
+        except ValueError:
+            native_score = silhouette_score(train_space, labels, metric=distance)
+        metrics["silhouette_native_distance"] = float(native_score)
+        algorithm_rows.append({
+            "algorithm": "Hierarchical",
+            "linkage": linkage_name,
+            "distance": distance,
+            "parameters": f"k={cluster_count}",
+            "scope": "training_descriptive",
+            **metrics,
+        })
     if distance == "euclidean":
         hierarchical_trees[linkage_name] = tree
 
