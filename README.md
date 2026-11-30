@@ -42,6 +42,8 @@ UCI bağlantısı başarısız olursa aynı Excel dosyası otomatik olarak GitHu
 - `results/figures/`: 6 veri inceleme ve 3 modelleme grafiği.
 - `results/report_figures/`: PDF ve Word raporlarında kullanılan 7 PNG görseli.
 - `results/tables/`: Temizlik, RFM, model karşılaştırması ve müşteri grubu tabloları.
+- `results/tables/algorithm_subsample_comparison.csv`: Beş ortak müşteri alt örnekleminde K-means, Ward ve DBSCAN için tur bazında 15 sonuç.
+- `results/tables/algorithm_subsample_summary.csv`: Her yöntem için silhouette ve Davies–Bouldin ortalaması ve standart sapması, ortalama küme dışı oranı ve geçerli tur sayısı.
 - `results/run_summary.json`: SEED, kullanılan sürümler ve sonuç özeti.
 - `data/processed/`: Müşteri bazında RFM ve küme atamaları.
 

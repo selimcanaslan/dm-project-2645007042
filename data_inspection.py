@@ -531,6 +531,66 @@ for axis, (name, tree) in zip(axes.flat, hierarchical_trees.items()):
     )
 save_figure("08_hierarchical_dendrograms")
 
+# Üç algoritmayı karşılaştırmak için aynı müşteri örneklerini kullanıyorum
+sample_size = int(len(train_rfm) * 0.8)
+sample_generator = np.random.default_rng(SEED)
+comparison_samples = []
+
+for _ in range(5):
+    positions = sample_generator.choice(
+        len(train_rfm), size=sample_size, replace=False
+    )
+    comparison_samples.append(train_rfm.iloc[positions])
+
+print("Comparison sample sizes:", [len(sample) for sample in comparison_samples])
+
+comparison_rows = []
+
+for round_number, sample_rfm in enumerate(comparison_samples, start=1):
+    preprocessor = clone(selected_model[:-1])
+    sample_space = preprocessor.fit_transform(sample_rfm)
+
+    labels = create_kmeans(selected_k).fit_predict(sample_space)
+    comparison_rows.append({
+        "round": round_number,
+        "algorithm": "KMeans",
+        **cluster_metrics(sample_space, labels),
+    })
+
+    ward_tree = linkage(sample_space, method="ward", metric="euclidean")
+    ward_labels = cut_tree(ward_tree, n_clusters=2).ravel()
+    comparison_rows.append({
+        "round": round_number,
+        "algorithm": "Ward",
+        **cluster_metrics(sample_space, ward_labels),
+    })
+
+    dbscan_labels = DBSCAN(
+        eps=0.50,
+        min_samples=10,
+        metric="euclidean",
+    ).fit_predict(sample_space)
+
+    comparison_rows.append({
+        "round": round_number,
+        "algorithm": "DBSCAN",
+        **cluster_metrics(sample_space, dbscan_labels),
+    })
+
+comparison_results = pd.DataFrame(comparison_rows)
+save_table(comparison_results, "algorithm_subsample_comparison")
+
+comparison_summary = comparison_results.groupby("algorithm", sort=False).agg(
+    valid_rounds=("valid_metrics", "sum"),
+    silhouette_mean=("silhouette_euclidean", "mean"),
+    silhouette_std=("silhouette_euclidean", "std"),
+    davies_bouldin_mean=("davies_bouldin_euclidean", "mean"),
+    davies_bouldin_std=("davies_bouldin_euclidean", "std"),
+    noise_fraction_mean=("noise_fraction", "mean"),
+).reset_index()
+
+save_table(comparison_summary, "algorithm_subsample_summary")
+
 # 11 Müşteri grupları ve tekrar kayıtların etkisi
 # Eğitimde seçtiğim modelle bütün müşterilerin hangi gruba girdiğini belirliyorum
 # Grupları numaralarına göre değil müşteri sayıları ve RFM değerlerine göre yorumluyorum
