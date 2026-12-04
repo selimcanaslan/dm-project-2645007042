@@ -13,3 +13,7 @@
 - 30 Kasım 2026
 
     Hiyerarşik kümelemede 2 ile 8 arasında küme sayıları denedim ve 42 sonuç elde ettim. Single iki kümeli denemede daha yüksek silhouette puanı aldı ama bir grupta sadece bir müşteri olduğu için Ward’ın grupları kampanya açısından bana daha uygun geldi. DBSCAN’de Öklid ve Manhattan uzaklıklarını karşılaştırdım ve daha az müşteri küme dışında kaldığı için Öklid’i ortak deneyde kullandım. Üç yöntemi aynı beş müşteri örneğinde denediğimde K-means en yüksek ortalama silhouette puanını ve Ward en düşük ortalama Davies–Bouldin değerini verdi. Sırada ön işleme adımlarının sonuçlara etkisini toparlayacağım.
+
+- 3 Aralık 2026
+
+    Log ekleyince silhouette puanının iyileştiğini ve Davies–Bouldin değerinin kötüleştiğini gördüm. Tekrar satırlarını silince satış toplamı 775,57 GBP azaldı ama silhouette neredeyse aynı kaldı. Bir müşteri için RFM hesabını elle yaptım ve iki satır aynı faturaya ait olduğu için sıklığı bir saydım. Beş makaleyi inceleyip bizim projeyle ortak yönlerini ve farklarını not ettim. Sırada yöntemleri ve deney düzenini raporda anlatacağım.
