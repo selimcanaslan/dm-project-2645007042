@@ -1,6 +1,6 @@
 # Müşteri Segmentasyonu
 
-Online Retail II verisi üzerinde ara rapor analizi. SEED=7042 ile 50.000 işlem satırı seçilir. Veri temizliği, müşteri bazında RFM, grafikler ve K-means, hiyerarşik kümeleme ve DBSCAN deneyleri yeniden üretilir.
+Online Retail II verisiyle müşteri segmentasyonu. SEED=7042 ile 50.000 işlem satırı seçilir. Veri temizliği, müşteri bazında RFM, grafikler ve K-means, hiyerarşik kümeleme ve DBSCAN deneyleri yeniden üretilir.
 
 ## Kurulum ve çalıştırma
 
@@ -62,7 +62,11 @@ Beklenen temel sonuçlar:
 
 SEED, örnekleme ve model ayarları `data_inspection.py` içinde sabittir. Aynı Python ve paket sürümlerini kullanın. İşletim sistemi ve sayısal kütüphanelere bağlı küçük ondalık farklar olabilir.
 
-RFM için referans tarih 10 Aralık 2011'dir. Frequency farklı fatura sayısı, Monetary örneklemde gözlenen pozitif satış toplamıdır. Satır örneklemesi müşterilerin tam alışveriş geçmişini içermez. K-means seçimi eğitim müşterilerinde 5 katlı çapraz doğrulamayla yapılır. Hiyerarşik kümeleme ve DBSCAN sonuçları eğitim verisindeki ön deneylerdir.
+RFM için referans tarih 10 Aralık 2011'dir. Frequency farklı fatura sayısı, Monetary örneklemde gözlenen pozitif satış toplamıdır. Satır örneklemesi müşterilerin tam alışveriş geçmişini içermez.
+
+K-means için küme sayısı 3.693 eğitim müşterisinde beş katlı çapraz doğrulamayla seçilir. Başlangıç ve seçilen modeller 924 ayrı test müşterisinde değerlendirilir. Bu sonuçlar `holdout_results.csv` dosyasına yazılır.
+
+K-means, Ward ve DBSCAN karşılaştırması beş ortak eğitim alt örnekleminde yapılır. Her turda üç yöntem de aynı 2.954 müşteriyi kullanır. Tur sonuçları ve özet değerler yukarıda listelenen iki karşılaştırma dosyasına yazılır. DBSCAN puanları kümeye atanan müşteriler üzerinden hesaplanır ve küme dışı oranı ayrıca gösterilir.
 
 Veri kaynağı: [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), [DOI: 10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D). Lisans: CC BY 4.0.
 

@@ -17,3 +17,7 @@
 - 3 Aralık 2026
 
     Log ekleyince silhouette puanının iyileştiğini ve Davies–Bouldin değerinin kötüleştiğini gördüm. Tekrar satırlarını silince satış toplamı 775,57 GBP azaldı ama silhouette neredeyse aynı kaldı. Bir müşteri için RFM hesabını elle yaptım ve iki satır aynı faturaya ait olduğu için sıklığı bir saydım. Beş makaleyi inceleyip bizim projeyle ortak yönlerini ve farklarını not ettim. Sırada yöntemleri ve deney düzenini raporda anlatacağım.
+
+- 4 Aralık 2026
+
+    K-means testini ve üç yöntemin ortak örneklem sonuçlarını raporda ayrı ayrı gösterdim. Testte iki kümeli K-means modeli iki ölçütte de daha iyi sonuç verdi. Ortak deneyde K-means en yüksek silhouette ortalamasını ve Ward en düşük Davies–Bouldin değerini verdi. Örneklemin sınırları ile gizlilik ve adillik konularını rapora ekledim ve README’de iki deneyin farkını açıkladım. Sırada projeyi temiz bir klasörde çalıştırıp sonuçları raporla karşılaştırmak var.
