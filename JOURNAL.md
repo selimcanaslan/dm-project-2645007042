@@ -21,3 +21,7 @@
 - 4 Aralık 2026
 
     K-means testini ve üç yöntemin ortak örneklem sonuçlarını raporda ayrı ayrı gösterdim. Testte iki kümeli K-means modeli iki ölçütte de daha iyi sonuç verdi. Ortak deneyde K-means en yüksek silhouette ortalamasını ve Ward en düşük Davies–Bouldin değerini verdi. Örneklemin sınırları ile gizlilik ve adillik konularını rapora ekledim ve README’de iki deneyin farkını açıkladım. Sırada projeyi temiz bir klasörde çalıştırıp sonuçları raporla karşılaştırmak var.
+
+- 5 Aralık 2026
+
+    Projeyi temiz bir klasörde yeni bir Python ortamıyla çalıştırdık. UCI adresi açılmayınca indirme betiği yedek kaynağa geçti ve dosyanın aynı olduğunu doğruladı. Temiz kurulumda üretilen sonuçları raporla karşılaştırdım ve kontrol ettiğim 43 değerin eşleştiğini gördüm. Rapordaki 6 grafik de yeniden üretilenlerle aynı çıktı. Sırada raporu son kez kontrol edip PDF olarak hazırlamak var.
