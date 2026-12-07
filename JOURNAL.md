@@ -25,3 +25,7 @@
 - 5 Aralık 2026
 
     Projeyi temiz bir klasörde yeni bir Python ortamıyla çalıştırdık. UCI adresi açılmayınca indirme betiği yedek kaynağa geçti ve dosyanın aynı olduğunu doğruladı. Temiz kurulumda üretilen sonuçları raporla karşılaştırdım ve kontrol ettiğim 43 değerin eşleştiğini gördüm. Rapordaki 6 grafik de yeniden üretilenlerle aynı çıktı. Sırada raporu son kez kontrol edip PDF olarak hazırlamak var.
+
+- 6 Aralık 2026
+
+    Final raporunu Word ve PDF olarak hazırladık. Deney tablolarını ve grafikleri raporda ayrı bölümlere yerleştirdik. Kaynakça hariç 12 sayfa olduğunu ve depo bağlantısının PDF’de açıldığını kontrol ettik. Sırada rapordaki bulguları PowerPoint sunumuna aktarmak var.
