@@ -60,6 +60,17 @@ Beklenen temel sonuçlar:
 | Test silhouette | 0,4286 |
 | Test Davies–Bouldin | 0,9077 |
 
+### Sonuçları kontrol etme
+
+`main.py` bitince test sonuçlarını PowerShell'de şu komutla açabilirsiniz.
+
+```powershell
+Import-Csv .\results\tables\holdout_results.csv |
+    Format-Table model,k,silhouette_euclidean,davies_bouldin_euclidean
+```
+
+`baseline_k3` satırı başlangıç modelini, `cv_selected_kmeans` satırı seçilen modeli gösterir. Yukarıdaki test değerlerini `cv_selected_kmeans` satırıyla karşılaştırın.
+
 SEED, örnekleme ve model ayarları `data_inspection.py` içinde sabittir. Aynı Python ve paket sürümlerini kullanın. İşletim sistemi ve sayısal kütüphanelere bağlı küçük ondalık farklar olabilir.
 
 RFM için referans tarih 10 Aralık 2011'dir. Frequency farklı fatura sayısı, Monetary örneklemde gözlenen pozitif satış toplamıdır. Satır örneklemesi müşterilerin tam alışveriş geçmişini içermez.
