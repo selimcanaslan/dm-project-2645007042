@@ -29,3 +29,7 @@
 - 6 Aralık 2026
 
     Final raporunu Word ve PDF olarak hazırladık. Deney tablolarını ve grafikleri raporda ayrı bölümlere yerleştirdik. Kaynakça hariç 12 sayfa olduğunu ve depo bağlantısının PDF’de açıldığını kontrol ettik. Sırada rapordaki bulguları PowerPoint sunumuna aktarmak var.
+
+- 14 Aralık 2026
+
+    README’deki komut başlangıç modeliyle seçilen modeli aynı tabloda gösteriyor. İki kümeli modelin testteki silhouette değeri 0,4286 ve Davies–Bouldin değeri 0,9077. Sırada projeyi temiz bir klasörde çalıştırıp canlı kod provasını yapmak var.
